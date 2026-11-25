@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="top">
 
 <header class="site-header">
     <div class="header-container">
@@ -43,32 +43,208 @@
           <button
                 type="button"
                 class="theme-toggle"
-                aria-label="Switch to light theme">
-                <span class="theme-icon"
-                  aria-hidden="true">☾</span>
+                data-theme="dark"
+                aria-label="Switch to light mode"
+                aria-pressed="true">
+                <span class="theme-icon-wrap" aria-hidden="true">
+                    <span class="theme-icon theme-icon-sun">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2"></path>
+                            <path d="M12 20v2"></path>
+                            <path d="m4.93 4.93 1.41 1.41"></path>
+                            <path d="m17.66 17.66 1.41 1.41"></path>
+                            <path d="M2 12h2"></path>
+                            <path d="M20 12h2"></path>
+                            <path d="m6.34 17.66-1.41 1.41"></path>
+                            <path d="m19.07 4.93-1.41 1.41"></path>
+                        </svg>
+                    </span>
+                    <span class="theme-icon theme-icon-moon">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
+                    </span>
+                </span>
+                <span class="theme-status" aria-hidden="true">Dark mode</span>
             </button>
         </div>
     </div>
 </header>
 
 
-    <main>
-        <h1>Hello, I'm Nadzmi.</h1>
+    <main class="home-main">
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero-content">
+                <p class="hero-kicker">Software Development Student, UTeM</p>
+                <h1 id="hero-heading" class="hero-title">Hello, I'm Nadzmi Alias.</h1>
+                <p class="hero-lead">
+                    I focus on web and mobile application development, bringing hands-on experience as a mobile phone technician and an active interest in IoT.
+                </p>
+                <div class="hero-actions">
+                    <a href="projects.html" class="button button-primary">View Projects</a>
+                    <a href="contact.html" class="button button-secondary">Contact Me</a>
+                </div>
+            </div>
 
-        <p>
-            I'm a Software Development student at
-            Universiti Teknikal Malaysia Melaka (UTeM).
-        </p>
+            <aside class="profile-panel" aria-labelledby="profile-heading">
+                <h2 id="profile-heading" class="profile-panel-heading">Profile Summary</h2>
+                <dl class="profile-list">
+                    <div class="profile-item">
+                        <dt>Institution</dt>
+                        <dd>UTeM, Melaka</dd>
+                    </div>
+                    <div class="profile-item">
+                        <dt>Focus</dt>
+                        <dd>Web &amp; Mobile</dd>
+                    </div>
+                    <div class="profile-item">
+                        <dt>Experience</dt>
+                        <dd>Mobile Phone Technician</dd>
+                    </div>
+                    <div class="profile-item">
+                        <dt>Interest</dt>
+                        <dd>IoT</dd>
+                    </div>
+                    <div class="profile-item">
+                        <dt>Languages</dt>
+                        <dd>Malay &amp; English</dd>
+                    </div>
+                </dl>
+            </aside>
+        </section>
 
-        <p>
-            Welcome to my personal digital portfolio.
-            Here, I share my projects, academic journey,
-            and technical experience.
-        </p>
+        <section class="featured-work" aria-labelledby="featured-work-heading">
+            <div class="section-header">
+                <h2 id="featured-work-heading" class="section-heading">Featured Work</h2>
+                <a href="projects.html" class="section-link">View all projects</a>
+            </div>
+
+            <article class="project-feature">
+                <div class="project-media">
+                    <!-- Replace this placeholder with your real app screenshot when ready:
+                         <img src="images/cold-storage-app.png" alt="Cold Storage Inventory Supply System mobile app screen" width="1280" height="800" loading="lazy"> -->
+                    <span class="project-media-tag">[REAL APP SCREENSHOT]</span>
+                    <span class="project-media-caption">Kotlin mobile app preview to be added</span>
+                </div>
+
+                <div class="project-feature-body">
+                    <div class="project-meta">
+                        <span class="status-label">Ongoing Project</span>
+                        <p class="project-category">Mobile Application</p>
+                    </div>
+                    <h3 class="project-title">Cold Storage Inventory Supply System</h3>
+                    <p class="project-description">
+                        A mobile application for managing cold storage inventory and supply operations, built with Kotlin and backed by Supabase.
+                    </p>
+                    <ul class="tech-list" aria-label="Technologies used">
+                        <li>Kotlin</li>
+                        <li>Supabase</li>
+                        <li>Mobile</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a href="https://github.com/nadzmialias/Cold-Storage-Inventory-Supply-System" class="button button-secondary" target="_blank" rel="noopener noreferrer">
+                            View Repository on GitHub<span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-row">
+                <div>
+                    <p class="project-category">Degree Project, Workshop 1</p>
+                    <h3 class="project-title">Mobile Repair Spare-Part Inventory System</h3>
+                    <p class="project-description">
+                        C++ spare-part inventory system built for mobile phone repair shops to track electronics replacement components.
+                    </p>
+                    <ul class="tech-list" aria-label="Technologies used">
+                        <li>C++</li>
+                        <li>Electronics Repair</li>
+                    </ul>
+                </div>
+
+                <div class="project-row-action">
+                    <a href="https://github.com/nadzmialias/DEGREE-PROJECT-WORKSHOP-1" class="button button-secondary" target="_blank" rel="noopener noreferrer">
+                        View on GitHub<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </div>
+            </article>
+        </section>
+
+        <section class="home-overview" aria-label="Portfolio overview">
+            <div class="overview-block">
+                <h2 class="overview-heading">Education &amp; Hands-On Work</h2>
+                <p class="overview-text">
+                    Studying Software Development at Universiti Teknikal Malaysia Melaka (UTeM), alongside practical experience repairing mobile phones.
+                </p>
+                <a href="education-experience.html" class="section-link">Education &amp; Experience</a>
+            </div>
+
+            <div class="overview-block">
+                <h2 class="overview-heading">Skills &amp; Interests</h2>
+                <p class="overview-text">
+                    Working with Kotlin, Supabase, C++, HTML, CSS, and JavaScript, combined with mobile hardware repair and an active interest in IoT.
+                </p>
+                <a href="skills.html" class="section-link">View Skills</a>
+            </div>
+        </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Nadzmi</p>
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-identity">
+                    <a href="index.html" class="footer-brand">Nadzmi Alias</a>
+                    <p class="footer-bio">
+                        Software Development student at Universiti Teknikal Malaysia Melaka (UTeM), documenting academic projects, coursework, and technical experience.
+                    </p>
+                    <div class="footer-connect" aria-label="Connect">
+                        <a href="https://github.com/nadzmialias" class="footer-connect-link" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+                            </svg>
+                            <span>GitHub<span class="sr-only"> (opens in a new tab)</span></span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/nadzmialias" class="footer-connect-link" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+                            </svg>
+                            <span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></span>
+                        </a>
+                        <a href="mailto:nadzmialias24@gmail.com" class="footer-connect-link">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <span>Email</span>
+                        </a>
+                    </div>
+                </div>
+
+                <nav class="footer-nav" aria-labelledby="footer-nav-heading">
+                    <h2 id="footer-nav-heading" class="footer-heading">Pages</h2>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link" aria-current="page">Home</a></li>
+                        <li><a href="about.html" class="footer-link">About</a></li>
+                        <li><a href="education-experience.html" class="footer-link">Education &amp; Experience</a></li>
+                        <li><a href="projects.html" class="footer-link">Projects</a></li>
+                        <li><a href="skills.html" class="footer-link">Skills</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2026 Nadzmi Alias</p>
+                <a href="#top" class="back-to-top">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M12 19V5"></path>
+                        <path d="m5 12 7-7 7 7"></path>
+                    </svg>
+                    <span>Back to top</span>
+                </a>
+            </div>
+        </div>
     </footer>
 
 </body>

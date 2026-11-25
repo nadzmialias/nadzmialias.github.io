@@ -1,67 +1,66 @@
-
 const themeKey = "nadzmi-theme";
 const root = document.documentElement;
 
-// Load the previously selected theme
 let savedTheme = null;
 
 try {
     savedTheme = localStorage.getItem(themeKey);
 } catch {
-    // Use the default theme if storage is unavailable.
+    // Fall back to the default dark theme when storage is unavailable.
 }
 
-root.dataset.theme = savedTheme === "light"
-    ? "light"
-    : "dark";
+root.dataset.theme = savedTheme === "light" ? "light" : "dark";
 
-// Set up the theme button once HTML has loaded
 document.addEventListener("DOMContentLoaded", () => {
     const button = document.querySelector(".theme-toggle");
-    const icon = button?.querySelector(".theme-icon");
 
-    if (!button || !icon) return;
+    if (!button) return;
 
-    function updateButton() {
-        const isDark = root.dataset.theme === "dark";
-        const status = button.querySelector(".theme-status");
+    const status = button.querySelector(".theme-status");
 
-if (status) {
-    status.textContent = isDark
-        ? "Dark mode"
-        : "Light mode";
-}
+    function applyThemeState(theme) {
+        const isDark = theme === "dark";
+        const nextTheme = isDark ? "light" : "dark";
+        const label = `Switch to ${nextTheme} mode`;
 
-        const label = isDark
-            ? "Switch to light theme"
-            : "Switch to dark theme";
-
+        button.dataset.theme = theme;
         button.setAttribute("aria-label", label);
+        button.setAttribute("aria-pressed", String(isDark));
         button.setAttribute("title", label);
 
-        icon.textContent = isDark ? "☾" : "☀";
+        if (status) {
+            status.textContent = isDark ? "Dark mode" : "Light mode";
+        }
     }
 
-    updateButton();
-
-    // Show the toggle after successful setup
+    applyThemeState(root.dataset.theme);
     root.classList.add("theme-ready");
 
+    // Wait two painted frames so restoring a saved preference never spins the icon on load.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            button.classList.add("is-settled");
+        });
+    });
+
     button.addEventListener("click", () => {
-        const currentTheme = root.dataset.theme;
+        const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
 
-        const newTheme = currentTheme === "dark"
-            ? "light"
-            : "dark";
-
-        root.dataset.theme = newTheme;
-
-        updateButton();
+        root.dataset.theme = nextTheme;
+        applyThemeState(nextTheme);
 
         try {
-            localStorage.setItem(themeKey, newTheme);
+            localStorage.setItem(themeKey, nextTheme);
         } catch {
-            // The current page can still switch themes.
+            // Theme still toggles in-memory for the active session.
         }
+    });
+
+    window.addEventListener("storage", (event) => {
+        if (event.key !== themeKey) return;
+
+        const syncedTheme = event.newValue === "light" ? "light" : "dark";
+        root.dataset.theme = syncedTheme;
+        applyThemeState(syncedTheme);
     });
 });
