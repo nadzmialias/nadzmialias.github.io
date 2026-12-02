@@ -1,12 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nadzmi | Personal Portfolio</title>
+    <title>Projects | Nadzmi Alias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="theme.js"></script>
     <script src="menu.js" defer></script>
+    <script src="site.js" defer></script>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,32 +18,32 @@
 <header class="site-header">
     <div class="header-container">
         <a href="index.html" class="site-brand">Nadzmi Alias</a>
-        
-<button
-    type="button"
-    class="menu-toggle"
-    aria-label="Open menu"
-    aria-controls="mobile-header-panel"
-    aria-expanded="false">
 
-    <span class="menu-icon" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-    </span>
+        <button
+            type="button"
+            class="menu-toggle"
+            aria-label="Open menu"
+            aria-controls="mobile-header-panel"
+            aria-expanded="false">
 
-</button>
+            <span class="menu-icon" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </button>
 
         <div class="header-actions" id="mobile-header-panel">
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="index.html"class="nav-link">Home</a>
-            <a href="about.html"class="nav-link">About</a>
-            <a href="education-experience.html"class="nav-link">Education & Experience</a>
-            <a href="projects.html"class="nav-link"aria-current="page">Projects</a>
-            <a href="skills.html"class="nav-link">Skills</a>
-            <a href="contact.html"class="nav-link">Contact</a>
-        </nav>
-        <button
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="education-experience.html" class="nav-link">Education &amp; Experience</a>
+                <a href="projects.html" class="nav-link" aria-current="page">Projects</a>
+                <a href="skills.html" class="nav-link">Skills</a>
+                <a href="contact.html" class="nav-link nav-cta">Contact</a>
+            </nav>
+
+            <button
                 type="button"
                 class="theme-toggle"
                 data-theme="dark"
@@ -72,78 +75,224 @@
     </div>
 </header>
 
+<main class="page-main">
+    <div class="page-head">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Projects</span>
+        </nav>
+        <div class="page-head-row">
+            <div>
+                <h1 class="page-title">Projects</h1>
+            </div>
+            <a href="https://github.com/nadzmialias" class="section-link" target="_blank" rel="noopener noreferrer">
+                All repositories on GitHub<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+        </div>
+    </div>
 
-    <main>
-        <h1>Hello, I'm Nadzmi.</h1>
+    <div class="filter-bar">
+        <div class="filter-tabs" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn" data-project-filter="all" aria-pressed="true">All (3)</button>
+            <button type="button" class="filter-btn" data-project-filter="mobile" aria-pressed="false">Mobile &amp; IoT (1)</button>
+            <button type="button" class="filter-btn" data-project-filter="web" aria-pressed="false">Web Application (1)</button>
+            <button type="button" class="filter-btn" data-project-filter="desktop" aria-pressed="false">Desktop / C++ (1)</button>
+        </div>
+        <p class="filter-count" data-filter-count aria-live="polite">Showing 3 of 3 projects</p>
+    </div>
 
-        <p>
-            I'm a Software Development student at
-            Universiti Teknikal Malaysia Melaka (UTeM).
-        </p>
+    <div class="projects-grid" data-filter-grid>
+        <!-- Project 1: CSISS (Ongoing) -->
+        <article class="project-card" data-project-category="mobile">
+            <div class="project-card-media project-card-media-2up">
+                <div class="project-2up-cell">
+                    <img src="images/csiss-stock.jpg" alt="CSISS Stock Management screen showing active batches, low stock, and Stock In/Out actions" width="472" height="1024" loading="lazy">
+                </div>
+                <div class="project-2up-cell">
+                    <img src="images/csiss-temp.jpg" alt="CSISS Cold Storage Temperature Monitoring screen showing Freezer Room A ESP32 reading and limits" width="472" height="1024" loading="lazy">
+                </div>
+            </div>
 
-        <p>
-            Welcome to my personal digital portfolio.
-            Here, I share my projects, academic journey,
-            and technical experience.
-        </p>
-    </main>
-
-    <footer class="site-footer">
-        <div class="footer-container">
-            <div class="footer-top">
-                <div class="footer-identity">
-                    <a href="index.html" class="footer-brand">Nadzmi Alias</a>
-                    <p class="footer-bio">
-                        Software Development student at Universiti Teknikal Malaysia Melaka (UTeM), documenting academic projects, coursework, and technical experience.
-                    </p>
-                    <div class="footer-connect" aria-label="Connect">
-                        <a href="https://github.com/nadzmialias" class="footer-connect-link" target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-                                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
-                            </svg>
-                            <span>GitHub<span class="sr-only"> (opens in a new tab)</span></span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/nadzmialias" class="footer-connect-link" target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
-                            </svg>
-                            <span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></span>
-                        </a>
-                        <a href="mailto:nadzmialias24@gmail.com" class="footer-connect-link">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                            </svg>
-                            <span>Email</span>
+            <div class="project-card-body">
+                <div class="project-card-categories">
+                    <span class="project-category-pill">Mobile &amp; IoT</span>
+                    <span class="status-label"><span class="live-dot" aria-hidden="true"></span>Ongoing</span>
+                </div>
+                <h2 class="project-card-title">Cold Storage Inventory &amp; Supply System (CSISS)</h2>
+                <p class="project-card-desc">
+                    Android Jetpack Compose app connected to an ESP32 DS18B20 temperature node and Supabase backend for cold-chain stock tracking.
+                </p>
+                <div class="project-card-footer">
+                    <ul class="tech-list" aria-label="Technologies used">
+                        <li>Kotlin</li>
+                        <li>Supabase</li>
+                        <li>ESP32</li>
+                    </ul>
+                    <div class="project-card-links">
+                        <button type="button" class="project-card-action" data-open-project="csiss">Inspect Screens (4)</button>
+                        <a href="https://github.com/nadzmialias/Cold-Storage-Inventory-Supply-System" class="project-card-link" target="_blank" rel="noopener noreferrer">
+                            GitHub<span class="sr-only"> (opens in a new tab)</span>
                         </a>
                     </div>
                 </div>
+            </div>
+        </article>
 
-                <nav class="footer-nav" aria-labelledby="footer-nav-heading">
-                    <h2 id="footer-nav-heading" class="footer-heading">Pages</h2>
-                    <ul class="footer-links">
-                        <li><a href="index.html" class="footer-link">Home</a></li>
-                        <li><a href="about.html" class="footer-link">About</a></li>
-                        <li><a href="education-experience.html" class="footer-link">Education &amp; Experience</a></li>
-                        <li><a href="projects.html" class="footer-link" aria-current="page">Projects</a></li>
-                        <li><a href="skills.html" class="footer-link">Skills</a></li>
-                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+        <!-- Project 2: Sparepart Inventory Management System -->
+        <article class="project-card" data-project-category="desktop">
+            <div class="project-card-media project-card-media-terminal">
+                <div class="project-terminal-shot">
+                    <img src="images/workshop1-login.png" alt="Spareparts Inventory Management System C++ console login menu" width="940" height="223" loading="lazy">
+                </div>
+                <div class="project-terminal-shot">
+                    <img src="images/workshop1-admin.png" alt="Inventory Management Admin console menu with Add, Restock, View, Update, Discontinue, Reactive, and Search options" width="794" height="377" loading="lazy">
+                </div>
+            </div>
+
+            <div class="project-card-body">
+                <div class="project-card-categories">
+                    <span class="project-category-pill">Desktop Application</span>
+                </div>
+                <h2 class="project-card-title">Sparepart Inventory Management System</h2>
+                <p class="project-card-desc">
+                    C++ console inventory system with login authentication and admin workflows to add, restock, update, and search spare parts.
+                </p>
+                <div class="project-card-footer">
+                    <ul class="tech-list" aria-label="Technologies used">
+                        <li>C++</li>
+                        <li>Workshop 1</li>
                     </ul>
-                </nav>
+                    <div class="project-card-links">
+                        <button type="button" class="project-card-action" data-open-project="workshop1">Inspect Screens (2)</button>
+                        <a href="https://github.com/nadzmialias/DEGREE-PROJECT-WORKSHOP-1" class="project-card-link" target="_blank" rel="noopener noreferrer">
+                            GitHub<span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Project 3: FTMK Lost & Found -->
+        <article class="project-card" data-project-category="web">
+            <div class="project-card-media project-card-media-full">
+                <img src="images/ftmk-lost-and-found.jpg" alt="FTMK Lost &amp; Found web application homepage showing Lost Something hero, action buttons, and search bar" width="1024" height="580" loading="lazy">
             </div>
 
-            <div class="footer-bottom">
-                <p class="footer-copy">&copy; 2026 Nadzmi Alias</p>
-                <a href="#top" class="back-to-top">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                        <path d="M12 19V5"></path>
-                        <path d="m5 12 7-7 7 7"></path>
-                    </svg>
-                    <span>Back to top</span>
-                </a>
+            <div class="project-card-body">
+                <div class="project-card-categories">
+                    <span class="project-category-pill">Web Application</span>
+                </div>
+                <h2 class="project-card-title">FTMK Lost &amp; Found</h2>
+                <p class="project-card-desc">
+                    Campus platform for FTMK, UTeM students to report lost or found items, track reference codes, and verify returns.
+                </p>
+                <div class="project-card-footer">
+                    <ul class="tech-list" aria-label="Technologies used">
+                        <li>React</li>
+                        <li>TypeScript</li>
+                        <li>Supabase</li>
+                    </ul>
+                    <div class="project-card-links">
+                        <button type="button" class="project-card-action" data-open-project="ftmk">Inspect Details</button>
+                        <a href="https://github.com/nadzmialias/FTMK-Lost-and-Found" class="project-card-link" target="_blank" rel="noopener noreferrer">
+                            GitHub<span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                        <a href="https://ftmk-lost-and-found.vercel.app" class="project-card-link" target="_blank" rel="noopener noreferrer">
+                            Live Site<span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                    </div>
+                </div>
             </div>
+        </article>
+    </div>
+</main>
+
+<dialog id="project-modal" class="project-modal" aria-labelledby="project-modal-title">
+    <div class="modal-head">
+        <h2 id="project-modal-title" class="modal-title" data-modal-title>Project Details</h2>
+        <button type="button" class="modal-close" data-modal-close>Close</button>
+    </div>
+    <div class="modal-gallery">
+        <button type="button" class="modal-nav modal-prev" data-modal-prev aria-label="Previous screenshot">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+        </button>
+        <img src="images/csiss-stock.jpg" alt="CSISS Stock Management screen" width="472" height="1024" data-modal-img>
+        <button type="button" class="modal-nav modal-next" data-modal-next aria-label="Next screenshot">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M9 18l6-6-6-6"></path>
+            </svg>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="modal-meta-row">
+            <p class="modal-counter" data-modal-counter aria-live="polite">1 / 4</p>
+            <div class="modal-pills" data-modal-pills></div>
         </div>
-    </footer>
+        <p class="modal-desc" data-modal-desc></p>
+        <ul class="modal-features" data-modal-features></ul>
+        <div class="modal-links" data-modal-links></div>
+    </div>
+</dialog>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-top">
+            <div class="footer-identity">
+                <a href="index.html" class="footer-brand">Nadzmi Alias</a>
+                <p class="footer-bio">
+                    Software Development student at Universiti Teknikal Malaysia Melaka (UTeM), documenting academic projects, coursework, and technical experience.
+                </p>
+                <div class="footer-connect" aria-label="Connect">
+                    <a href="https://github.com/nadzmialias" class="footer-connect-link" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+                            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+                        </svg>
+                        <span>GitHub<span class="sr-only"> (opens in a new tab)</span></span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/nadzmialias" class="footer-connect-link" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+                        </svg>
+                        <span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></span>
+                    </a>
+                    <a href="mailto:nadzmialias24@gmail.com" class="footer-connect-link">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                        <span>Email</span>
+                    </a>
+                </div>
+            </div>
+
+            <nav class="footer-nav" aria-labelledby="footer-nav-heading">
+                <h2 id="footer-nav-heading" class="footer-heading">Pages</h2>
+                <ul class="footer-links">
+                    <li><a href="index.html" class="footer-link">Home</a></li>
+                    <li><a href="about.html" class="footer-link">About</a></li>
+                    <li><a href="education-experience.html" class="footer-link">Education &amp; Experience</a></li>
+                    <li><a href="projects.html" class="footer-link" aria-current="page">Projects</a></li>
+                    <li><a href="skills.html" class="footer-link">Skills</a></li>
+                    <li><a href="contact.html" class="footer-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2026 Nadzmi Alias</p>
+            <a href="#top" class="back-to-top">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M12 19V5"></path>
+                    <path d="m5 12 7-7 7 7"></path>
+                </svg>
+                <span>Back to top</span>
+            </a>
+        </div>
+    </div>
+</footer>
 
 </body>
 </html>
